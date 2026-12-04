@@ -108,7 +108,7 @@ func (r *OrdersGetRequest) NewResponseBody() *OrdersGetResponseBody {
 	return &OrdersGetResponseBody{}
 }
 
-type OrdersGetResponseBody Orders
+type OrdersGetResponseBody Order
 
 func (r *OrdersGetRequest) URL() *url.URL {
 	u := r.client.GetEndpointURL("/orders/v2/orders/{{.order_guid}}", r.PathParams())
