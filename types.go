@@ -196,6 +196,9 @@ type Restaurant struct {
 		TimeZone            string      `json:"timeZone"`
 		CloseoutHour        int         `json:"closeoutHour"`
 		ManagementGroupGUID string      `json:"managementGroupGuid"`
+		CurrencyCode        string      `json:"currencyCode"`
+		FirstBusinessDate   Date        `json:"firstBusinessDate"`
+		Archived            bool        `json:"archived"`
 	} `json:"general"`
 	Urls struct {
 		Website          interface{} `json:"website"`
@@ -206,24 +209,22 @@ type Restaurant struct {
 		CheckGiftCard    string      `json:"checkGiftCard"`
 	} `json:"urls"`
 	Location struct {
-		Address1  string `json:"address1"`
-		Address2  string `json:"address2"`
-		City      string `json:"city"`
-		StateCode string `json:"stateCode"`
-		ZipCode   string `json:"zipCode"`
-		Country   string `json:"country"`
-		Phone     string `json:"phone"`
-		Latitude  int    `json:"latitude"`
-		Longitude int    `json:"longitude"`
+		Address1  string  `json:"address1"`
+		Address2  string  `json:"address2"`
+		City      string  `json:"city"`
+		StateCode string  `json:"stateCode"`
+		ZipCode   string  `json:"zipCode"`
+		Country   string  `json:"country"`
+		Phone     string  `json:"phone"`
+		Latitude  float64 `json:"latitude"`
+		Longitude float64 `json:"longitude"`
 	} `json:"location"`
 	Schedules struct {
-		DaySchedules struct {
-			Num600000000314630485 struct {
-				ScheduleName string      `json:"scheduleName"`
-				Services     interface{} `json:"services"`
-				OpenTime     string      `json:"openTime"`
-				CloseTime    string      `json:"closeTime"`
-			} `json:"600000000314630485"`
+		DaySchedules map[string]struct {
+			ScheduleName string      `json:"scheduleName"`
+			Services     interface{} `json:"services"`
+			OpenTime     string      `json:"openTime"`
+			CloseTime    string      `json:"closeTime"`
 		} `json:"daySchedules"`
 		WeekSchedule struct {
 			Monday    string `json:"monday"`

@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 	"net/url"
-	"time"
 
 	"github.com/omniboost/go-toast/utils"
 )
@@ -114,19 +113,7 @@ func (r *RestaurantGetRequest) NewResponseBody() *RestaurantGetResponseBody {
 	return &RestaurantGetResponseBody{}
 }
 
-type RestaurantGetResponseBody []struct {
-	RestaurantGUID        string      `json:"restaurantGuid"`
-	ManagementGroupGUID   string      `json:"managementGroupGuid"`
-	RestaurantName        string      `json:"restaurantName"`
-	LocationName          string      `json:"locationName"`
-	CreatedByEmailAddress string      `json:"createdByEmailAddress"`
-	ExternalGroupRef      interface{} `json:"externalGroupRef"`
-	ExternalRestaurantRef interface{} `json:"externalRestaurantRef"`
-	ModifiedDate          int64       `json:"modifiedDate"`
-	CreatedDate           int64       `json:"createdDate"`
-	IsoModifiedDate       time.Time   `json:"isoModifiedDate"`
-	IsoCreatedDate        time.Time   `json:"isoCreatedDate"`
-}
+type RestaurantGetResponseBody Restaurant
 
 func (r *RestaurantGetRequest) URL() *url.URL {
 	u := r.client.GetEndpointURL("/restaurants/v1/restaurants/{{.GUID}}", r.PathParams())
